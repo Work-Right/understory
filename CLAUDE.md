@@ -58,6 +58,23 @@ The visual metaphor is a forest floor at night. Undiscovered talks glow biolumin
 - GitHub org: `musicjunkieg`
 - Deploy target: Railway
 - **Branch workflow:** Feature PRs target `staging` for Railway validation, then promote `staging → main` via separate PR. Never PR directly to `main`.
+- **PRs.** All work goes through PRs — direct commits and pushes to main
+  are blocked.
+- **Review before the PR.** When the work on a branch is done, run
+  `/code-review <branch>` on that branch and fix what it finds before
+  opening the PR. Say in the PR body that it ran and what you changed.
+- **AI review is PR-Agent, not CodeRabbit.** CodeRabbit is gone: don't
+  wait for it, `@coderabbitai` it, or treat old CodeRabbit comments as
+  current. The `AI review` workflows (`.github/workflows/review-*.yml`)
+  run PR-Agent on Claude, which posts one review comment per PR and
+  updates it on each non-bot push. Draft PRs are skipped: the first
+  review runs when the PR is marked ready. Dependabot PRs are skipped
+  too (they run without the API key); comment `/review` to review one.
+  A PR comment starting with
+  `/` (`/review`, `/describe`, `/improve`) re-runs it on demand, but only
+  from someone with write access and only on a same-repo branch, not a
+  fork. Its findings are input, not orders: check each one before
+  changing code.
 
 <!-- deciduous:start -->
 ## Decision Graph Workflow

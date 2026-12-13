@@ -1,10 +1,8 @@
 {
   "mcpServers": {
     "chainlink-safe-fetch": {
-      "args": [
-        ".claude/mcp/safe-fetch-server.py"
-      ],
-      "command": "python"
+      "command": "python3",
+      "args": [".claude/mcp/safe-fetch-server.py"]
     }
   }
 }

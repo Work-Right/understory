@@ -1,5 +1,141 @@
 [
   {
+    "hash": "3d37c46ce0415f266e91931bc363594bdfd27bc6",
+    "short_hash": "3d37c46",
+    "author": "Bryan Guffey",
+    "date": "2026-12-12T21:30:54-08:00",
+    "message": "chore: add Sesh worktree config\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "7962e8d642fc47e1dedb7e7ad69fb1f09ead2e81",
+    "short_hash": "7962e8d",
+    "author": "chaos gremlin",
+    "date": "2026-04-14T20:39:24-07:00",
+    "message": "Merge pull request #34 from musicjunkieg/fix/glow-from-displayscore\n\nfix(ui): drive card glow from displayScore for full visual range (chainlink #65)",
+    "files_changed": 0
+  },
+  {
+    "hash": "0b34fdd9813f507369f8de445799a2ccb11c519f",
+    "short_hash": "0b34fdd",
+    "author": "Bryan Guffey",
+    "date": "2026-04-14T19:38:48-07:00",
+    "message": "fix(scoring): add displayScore + strict-intensity sort\n\nThe corner badge on each card has been showing \"% of active follows\nwho mentioned this talk\" — a pure layer-1 quantity — while the grid\nwas already sorting by the combined layer-1 + layer-2 intensity.\nThat worked fine when layer 2 wasn't contributing, but once chainlink\n#24 flipped layer 2 live, the two signals decoupled and the badge\nstarted lying about why each card sits where it does on screen\n(e.g. \"1% 1% 3% 2% 1% ... 7% 7% 3%\" reading down a strictly\nglow-descending grid).\n\nOn top of that, compareTalkScores sorted missed talks before engaged\ntalks as a hard tier, which under layer 2 produced a visual inversion\nat the state boundary: a 0%-covered talk with weak interest match\ncould have lower total intensity than a 1%-covered talk with strong\ninterest match, yet sort above it, so the grid dimmed then\nbrightened at position 13→14 on staging.\n\nFix both with the same cut:\n\n- Add TalkScore.displayScore: integer 0–100, computed once per\n  rankTalks pass as a min/max rescale of the final intensity\n  across non-unknown talks. Top card = 100, bottom = 0.\n  Zero-range fallback = 50 so a single scored talk still renders.\n- Drop the state-first tier from compareTalkScores; only \"unknown\"\n  still sorts to the end (its reach is undefined, not low).\n  Everything else sorts strictly by intensity so the glow\n  sequence, the sort position, and the displayScore badge are\n  all monotonic with each other.\n- LumeCard's corner badge now reads score.displayScore (no \"%\"\n  suffix — it's a composite score, not a coverage percentage).\n  Keeps \"Covered by X% of active follows\" in the hover detail\n  strip so the network-attention number isn't lost, just isn't\n  the headline anymore.\n- Add aria-label=\"Understory score N of 100\" for a11y.\n\nTests: 96 passing (91 → 96). New block covers monotonicity across\na 7-talk spread, top/bottom 100/0 endpoints, zero-range single-talk\nfallback, unknown-state null displayScore, and null displayScore\nwhen the crawl has not completed.\n\nCloses chainlink #63.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
+    "files_changed": 4
+  },
+  {
+    "hash": "89e55daa63ecfb5175baab0857b9b18f70d9fa66",
+    "short_hash": "89e55da",
+    "author": "chaos gremlin",
+    "date": "2026-04-14T19:13:44-07:00",
+    "message": "Merge pull request #32 from musicjunkieg/fix/oauth-scope-getauthorfeed\n\nfix(oauth): add getAuthorFeed scope for interest profile build (chainlink #62)",
+    "files_changed": 0
+  },
+  {
+    "hash": "2959a2db7cb819711c28f62f52910ce1f590ed45",
+    "short_hash": "2959a2d",
+    "author": "chaos gremlin",
+    "date": "2026-04-14T17:24:37-07:00",
+    "message": "Merge pull request #31 from musicjunkieg/fix/layer2-relative-normalization\n\nfix(scoring): rescale layer 2 relative to observed distribution (chainlink #60)",
+    "files_changed": 0
+  },
+  {
+    "hash": "6da6628f6864e1633ed93d1bc95b92eb1ae68e7a",
+    "short_hash": "6da6628",
+    "author": "chaos gremlin",
+    "date": "2026-04-13T19:15:39-07:00",
+    "message": "Merge pull request #30 from musicjunkieg/feat/cosine-matching-spec\n\nfeat: cosine similarity matching — layer 2 goes live (chainlink #24)",
+    "files_changed": 0
+  },
+  {
+    "hash": "a833356a7f82c945b23e465cf7fae37b6cb515fc",
+    "short_hash": "a833356",
+    "author": "Bryan Guffey",
+    "date": "2026-04-13T16:17:18-07:00",
+    "message": "docs: disambiguate chainlink issue refs in rank.ts TODO\n\nBare `#N` comments auto-link to GitHub issues/PRs when rendered on\ngithub.com. These numbers reference chainlink issues, not GitHub —\nrelabel with explicit `chainlink #N` so readers clicking through\ndon't land on unrelated merged PRs.\n\nNo behavior change.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
+    "files_changed": 1
+  },
+  {
+    "hash": "599b24529d3895f03503be65ec8862c6f008c84e",
+    "short_hash": "599b245",
+    "author": "chaos gremlin",
+    "date": "2026-04-13T13:05:31-07:00",
+    "message": "Merge pull request #29 from musicjunkieg/feat/user-interest-profiling-spec\n\nfeat: user interest profiling (#23)",
+    "files_changed": 0
+  },
+  {
+    "hash": "90bc4cf5f8d65a50ee7700f20ef9099c3d7db680",
+    "short_hash": "90bc4cf",
+    "author": "Bryan Guffey",
+    "date": "2026-04-12T18:50:32-07:00",
+    "message": "data: sync talks + re-transcribe re-cut VODs (#45)\n\nEli cleaned up his VOD records on atproto — removed 21 junk/placeholder\nVODs (room ambient streams that slipped past the creator filter, \"Join\nus tomorrow!\" fillers, lunch placeholders, dupes) and re-cut 79 talk\nVODs to isolate individual talks out of longer room-stream recordings.\nDuration deltas on the re-cuts range from seconds to 93 minutes, with\n4 talks losing ≥30 min each.\n\nConsequences for us:\n- Old transcripts on the 79 re-cut VODs were timestamped against the\n  original recordings — words still correct, but click-to-jump would\n  land in the wrong place (sometimes inside a different talk).\n- 9 transcript files were orphaned (rkeys deleted from upstream).\n- 2 non-CID/duration edits on retained talks:\n    - 3mi5mvmovsn2i: title fixed from the stream URL to \"2026 Atmosphere\n      Report\"\n    - 3mi7tbwgymp25: description polished for \"Compete or kill Cooperate\n      and Succeed!\"\n\nChanges:\n- data/talks.json — rebuilt from atproto via build-talk-index. 108 talks,\n  100 matched to schedule, 8 unmatched (all typo'd titles on upstream,\n  nothing we can fix locally).\n- data/transcripts/ — deleted 9 orphans, re-transcribed 79 re-cut talks\n  via AssemblyAI (universal-3-pro). Two talks that never had transcripts\n  before picked up fresh ones as a side effect.\n\nNet: 108/108 talks now have transcripts aligned to the current cuts.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
+    "files_changed": 89
+  },
+  {
+    "hash": "5267ae8de39f6ecdd7d10d2f44725e334910440c",
+    "short_hash": "5267ae8",
+    "author": "Bryan Guffey",
+    "date": "2026-04-11T22:05:01-07:00",
+    "message": "perf: eliminate scroll jank on /talks grid (#39)\n\n145 cards rendering simultaneously caused visible hitching as new rows\nscrolled into view. Root causes were compositor cost (backdrop-blur on\nevery card), transition-all animating every property change, and no\noffscreen skipping.\n\n- Drop backdrop-blur-[20px] on LumeCard; use opaque surface-container-low\n- Narrow transition-all to box-shadow/border-color/opacity only\n- Add content-visibility: auto + contain-intrinsic-size so offscreen\n  cards skip layout/paint until they approach the viewport\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
+    "hash": "729b724cea5746d38679de21ba34c3a102adbadd",
+    "short_hash": "729b724",
+    "author": "chaos gremlin",
+    "date": "2026-04-11T08:49:05-07:00",
+    "message": "Merge pull request #17 from musicjunkieg/feat/continuous-glow\n\nfeat: continuous glow + opacity fade for talk cards (#38)",
+    "files_changed": 0
+  },
+  {
+    "hash": "2a65d49cb5ba0a408578745d960ab36e5bbb1f2d",
+    "short_hash": "2a65d49",
+    "author": "Bryan Guffey",
+    "date": "2026-04-10T15:33:11-07:00",
+    "message": "docs: add network attention display spec for #10",
+    "files_changed": 1
+  },
+  {
+    "hash": "09d84e8b9f8d2ed20c32baceeef61479ea20425f",
+    "short_hash": "09d84e8",
+    "author": "chaos gremlin",
+    "date": "2026-04-10T14:14:02-07:00",
+    "message": "Merge pull request #12 from musicjunkieg/staging\n\nfix: add .gitkeep to public/ for Railway builds",
+    "files_changed": 0
+  },
+  {
+    "hash": "06a60bb39114eefe901f3f04aa687514743045cb",
+    "short_hash": "06a60bb",
+    "author": "Bryan Guffey",
+    "date": "2026-04-10T13:11:19-07:00",
+    "message": "chore: track data/ in git for Railway deploys\n\nRemove data/ from .gitignore and commit talks.json + 128 transcript\nJSON files (~125MB). Railway clones the repo during GitHub-connected\nbuilds, so the data must be in git for builds to succeed (they read\ntalks.json during generateStaticParams and at runtime via readFileSync).",
+    "files_changed": 117
+  },
+  {
+    "hash": "7d227b67802f4922ebe12ad92299cd60c534efbc",
+    "short_hash": "7d227b6",
+    "author": "Bryan Guffey",
+    "date": "2026-04-10T12:46:59-07:00",
+    "message": "feat: self-hosted OAuth metadata + granular scopes, drop OAUTH_CLIENT_ID\n\n- metadata.ts: shared buildClientMetadata(appUrl) + OAUTH_SCOPE constant.\n  Single source of truth for both the metadata route and NodeOAuthClient.\n- OAUTH_SCOPE: replace transition:generic with granular read-only scopes\n  (atproto + rpc:getFollows + rpc:searchPosts). Understory never writes.\n- /oauth/client-metadata.json route: serves metadata to PDS servers.\n- client.ts: derives client_id from APP_URL (no OAUTH_CLIENT_ID env var).\n- login/route.ts: uses OAUTH_SCOPE constant instead of hardcoded scope.\n- Eliminates the cimd-service.fly.dev dependency for auth.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+    "files_changed": 4
+  },
+  {
+    "hash": "e19570a08ba64459b0945eec28bdab11dd08efa5",
+    "short_hash": "e19570a",
+    "author": "Bryan Guffey",
+    "date": "2026-04-10T12:43:18-07:00",
+    "message": "feat: add standalone output + postbuild script for Railway deploy\n\n- output: 'standalone' for optimized Railway builds\n- outputFileTracingIncludes for data/ directory\n- postbuild copies .next/static, public, data into standalone dir\n- start script changed to node .next/standalone/server.js\n- removed Tailscale dev origin from allowedDevOrigins\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
+    "hash": "144bee97d53e6ad6ce899f233d6a1063d7ea579f",
+    "short_hash": "144bee9",
+    "author": "Bryan Guffey",
+    "date": "2026-04-09T22:04:30-07:00",
+    "message": "chore: sync decision graph + CHANGELOG for #19 closure\n\nAdds decision graph nodes 25 (action: scoring + Vitest impl) and 26\n(outcome: Layer 1 live with 40 tests). Closes #19 in CHANGELOG via\nchainlink. 26 nodes, 26 edges, 10 linked commits.",
+    "files_changed": 3
+  },
+  {
     "hash": "556ae429259f1bc8b3308e2330d2e0bf1069f067",
     "short_hash": "556ae42",
     "author": "chaos gremlin",

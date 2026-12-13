@@ -1,5 +1,79 @@
 {
   "enableAllProjectMcpServers": true,
+  "enabledPlugins": {
+    "superpowers@superpowers-marketplace": true
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(git cherry-pick:*)",
+      "Bash(git tag:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git branch -m:*)",
+      "Bash(git branch -M:*)",
+      "Bash(git branch -C:*)",
+      "Bash(git branch --delete --force:*)",
+      "Bash(git branch --force:*)",
+      "Bash(git branch -f:*)",
+      "Bash(git branch -df:*)",
+      "Bash(git branch -fd:*)",
+      "Bash(git branch -d -f:*)",
+      "Bash(git branch -d --force:*)",
+      "Bash(git branch --delete -f:*)",
+      "Bash(git clean:*)",
+      "Bash(git am:*)",
+      "Bash(git apply:*)",
+      "Bash(git checkout .:*)",
+      "Bash(git checkout --:*)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout -f:*)",
+      "Bash(git checkout --force:*)",
+      "Bash(git checkout * -f)",
+      "Bash(git checkout * --force)",
+      "Bash(git checkout * -f *)",
+      "Bash(git checkout * --force *)",
+      "Bash(git checkout -B:*)",
+      "Bash(git checkout * -B *)",
+      "Bash(git switch -f:*)",
+      "Bash(git switch --force:*)",
+      "Bash(git switch --discard-changes:*)",
+      "Bash(git switch * --discard-changes)",
+      "Bash(git switch * -f)",
+      "Bash(git switch * --force)",
+      "Bash(git switch -C:*)",
+      "Bash(git switch * -C *)",
+      "Bash(git switch --force-create:*)",
+      "Bash(git restore .:*)",
+      "Bash(git restore --worktree:*)",
+      "Bash(git restore -W:*)",
+      "Bash(git restore * --worktree *)",
+      "Bash(git restore * -W *)",
+      "Bash(git restore --source*)",
+      "Bash(git restore -s:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push --delete:*)",
+      "Bash(git push -d:*)",
+      "Bash(git push * --delete *)",
+      "Bash(git push * -d *)",
+      "Bash(git push * +*)",
+      "Bash(git push --mirror:*)",
+      "Bash(git push * --mirror*)",
+      "Bash(git push --prune:*)",
+      "Bash(git push * --prune*)",
+      "Bash(git commit --no-verify:*)",
+      "Bash(git commit -n:*)",
+      "Bash(git push --no-verify:*)",
+      "Bash(git merge --no-verify:*)",
+      "Bash(git config core.hooksPath:*)",
+      "Bash(git -c core.hooksPath:*)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -7,7 +81,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c \"import os,runpy;d=os.getcwd()\nwhile not os.path.isdir(os.path.join(d,'.claude')):\n p=os.path.dirname(d)\n if p==d:break\n d=p\nrunpy.run_path(os.path.join(d,'.claude','hooks','pre-web-check.py'),run_name='__main__')\"",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-web-check.py\"",
             "timeout": 5
           }
         ]
@@ -17,8 +91,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c \"import os,runpy;d=os.getcwd()\nwhile not os.path.isdir(os.path.join(d,'.claude')):\n p=os.path.dirname(d)\n if p==d:break\n d=p\nrunpy.run_path(os.path.join(d,'.claude','hooks','work-check.py'),run_name='__main__')\"",
-            "timeout": 3
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/work-check.py\"",
+            "timeout": 10
           }
         ]
       },
@@ -38,7 +112,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c \"import os,runpy;d=os.getcwd()\nwhile not os.path.isdir(os.path.join(d,'.claude')):\n p=os.path.dirname(d)\n if p==d:break\n d=p\nrunpy.run_path(os.path.join(d,'.claude','hooks','prompt-guard.py'),run_name='__main__')\"",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/prompt-guard.py\"",
             "timeout": 5
           }
         ]
@@ -46,22 +120,27 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -c \"import os,runpy;d=os.getcwd()\nwhile not os.path.isdir(os.path.join(d,'.claude')):\n p=os.path.dirname(d)\n if p==d:break\n d=p\nrunpy.run_path(os.path.join(d,'.claude','hooks','post-edit-check.py'),run_name='__main__')\"",
-            "timeout": 5
-          }
-        ]
-      },
-      {
         "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/track-chainlink-work.py\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/post-commit-reminder.sh\"",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-edit-check.py\"",
+            "timeout": 15
           }
         ]
       }
@@ -72,8 +151,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -c \"import os,runpy;d=os.getcwd()\nwhile not os.path.isdir(os.path.join(d,'.claude')):\n p=os.path.dirname(d)\n if p==d:break\n d=p\nrunpy.run_path(os.path.join(d,'.claude','hooks','session-start.py'),run_name='__main__')\"",
-            "timeout": 10
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.py\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/cloud-setup.sh\"",
+            "timeout": 180
           }
         ]
       }
