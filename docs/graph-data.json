@@ -747,6 +747,17 @@
       "created_at": "2026-12-12T21:30:58.740558-08:00",
       "updated_at": "2026-12-12T21:30:58.740558-08:00",
       "metadata_json": "{\"branch\":\"staging\",\"commit\":\"3d37c46\",\"confidence\":90,\"files\":[\".sesh/config.json\"]}"
+    },
+    {
+      "id": 69,
+      "change_id": "aba18da4-f3a0-47a5-b607-3dda685eca4e",
+      "node_type": "outcome",
+      "title": "Template sync committed",
+      "description": null,
+      "status": "pending",
+      "created_at": "2026-12-12T21:39:51.940364-08:00",
+      "updated_at": "2026-12-12T21:39:51.940364-08:00",
+      "metadata_json": "{\"branch\":\"chore/template-sync-2026-12\",\"commit\":\"715269b\",\"confidence\":95}"
     }
   ],
   "edges": [
@@ -1420,6 +1431,17 @@
       "weight": 1.0,
       "rationale": "Implementation",
       "created_at": "2026-12-12T21:31:01.944429-08:00"
+    },
+    {
+      "id": 62,
+      "from_node_id": 65,
+      "to_node_id": 69,
+      "from_change_id": "4db609f9-65ad-4bea-a776-30ada7e660c3",
+      "to_change_id": "aba18da4-f3a0-47a5-b607-3dda685eca4e",
+      "edge_type": "leads_to",
+      "weight": 1.0,
+      "rationale": "Implementation complete",
+      "created_at": "2026-12-12T21:39:54.995146-08:00"
     }
   ],
   "documents": [

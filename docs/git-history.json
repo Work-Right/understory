@@ -1,5 +1,13 @@
 [
   {
+    "hash": "715269b82456d2981e78926f3b84de3f6f835609",
+    "short_hash": "715269b",
+    "author": "Bryan Guffey",
+    "date": "2026-12-12T21:39:48-08:00",
+    "message": "chore: template sync 2026-12 (chainlink fixes, /code-review bullets)\n\nFirst update-project-from-template sync for understory (project-template#98).\nAdds .project-template.json (tracker: chainlink), the template hooks, git\nhook scripts, PR-Agent/Semgrep workflows and the settings.json deny list.\n\nProject-specific: .gitignore keeps understory's ignores in a marked block;\nsettings.json keeps the deciduous require-action-node / post-commit-reminder\nregistrations. CLAUDE.md gains the PRs, /code-review and PR-Agent bullets.\n\nRefs: chainlink #66\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "files_changed": 34
+  },
+  {
     "hash": "3d37c46ce0415f266e91931bc363594bdfd27bc6",
     "short_hash": "3d37c46",
     "author": "Bryan Guffey",
@@ -48,20 +56,20 @@
     "files_changed": 0
   },
   {
+    "hash": "6da6628f6864e1633ed93d1bc95b92eb1ae68e7a",
+    "short_hash": "6da6628",
+    "author": "chaos gremlin",
+    "date": "2026-04-13T19:15:39-07:00",
+    "message": "Merge pull request #30 from musicjunkieg/feat/cosine-matching-spec\n\nfeat: cosine similarity matching — layer 2 goes live (chainlink #24)",
+    "files_changed": 0
+  },
+  {
     "hash": "a833356a7f82c945b23e465cf7fae37b6cb515fc",
     "short_hash": "a833356",
     "author": "Bryan Guffey",
     "date": "2026-04-13T16:17:18-07:00",
     "message": "docs: disambiguate chainlink issue refs in rank.ts TODO\n\nBare `#N` comments auto-link to GitHub issues/PRs when rendered on\ngithub.com. These numbers reference chainlink issues, not GitHub —\nrelabel with explicit `chainlink #N` so readers clicking through\ndon't land on unrelated merged PRs.\n\nNo behavior change.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>",
     "files_changed": 1
-  },
-  {
-    "hash": "599b24529d3895f03503be65ec8862c6f008c84e",
-    "short_hash": "599b245",
-    "author": "chaos gremlin",
-    "date": "2026-04-13T13:05:31-07:00",
-    "message": "Merge pull request #29 from musicjunkieg/feat/user-interest-profiling-spec\n\nfeat: user interest profiling (#23)",
-    "files_changed": 0
   },
   {
     "hash": "90bc4cf5f8d65a50ee7700f20ef9099c3d7db680",
