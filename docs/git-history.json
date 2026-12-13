@@ -48,11 +48,11 @@
     "files_changed": 0
   },
   {
-    "hash": "6da6628f6864e1633ed93d1bc95b92eb1ae68e7a",
-    "short_hash": "6da6628",
+    "hash": "2959a2db7cb819711c28f62f52910ce1f590ed45",
+    "short_hash": "2959a2d",
     "author": "chaos gremlin",
-    "date": "2026-04-13T19:15:39-07:00",
-    "message": "Merge pull request #30 from musicjunkieg/feat/cosine-matching-spec\n\nfeat: cosine similarity matching — layer 2 goes live (chainlink #24)",
+    "date": "2026-04-14T17:24:37-07:00",
+    "message": "Merge pull request #31 from musicjunkieg/fix/layer2-relative-normalization\n\nfix(scoring): rescale layer 2 relative to observed distribution (chainlink #60)",
     "files_changed": 0
   },
   {
