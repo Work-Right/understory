@@ -1,5 +1,13 @@
 [
   {
+    "hash": "bbdbf61b66008341469351a1f737450240f4a4ac",
+    "short_hash": "bbdbf61",
+    "author": "Bryan Guffey",
+    "date": "2026-12-12T21:49:18-08:00",
+    "message": "fix(safe-fetch): pick up project-template#126 (proxy-only DNS)\n\nCopies template-chainlink safe-fetch-server.py from project-template\n4e7e82b: fetches where DNS only works through the proxy (cloud sessions)\nare no longer all refused; clearly internal names are still refused\nbefore reaching the proxy.\n\nRefs: chainlink #66\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "files_changed": 2
+  },
+  {
     "hash": "715269b82456d2981e78926f3b84de3f6f835609",
     "short_hash": "715269b",
     "author": "Bryan Guffey",
@@ -40,11 +48,11 @@
     "files_changed": 0
   },
   {
-    "hash": "2959a2db7cb819711c28f62f52910ce1f590ed45",
-    "short_hash": "2959a2d",
+    "hash": "89e55daa63ecfb5175baab0857b9b18f70d9fa66",
+    "short_hash": "89e55da",
     "author": "chaos gremlin",
-    "date": "2026-04-14T17:24:37-07:00",
-    "message": "Merge pull request #31 from musicjunkieg/fix/layer2-relative-normalization\n\nfix(scoring): rescale layer 2 relative to observed distribution (chainlink #60)",
+    "date": "2026-04-14T19:13:44-07:00",
+    "message": "Merge pull request #32 from musicjunkieg/fix/oauth-scope-getauthorfeed\n\nfix(oauth): add getAuthorFeed scope for interest profile build (chainlink #62)",
     "files_changed": 0
   },
   {
